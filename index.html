@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X / O Shape Recognition Neural Network</title>
+    <meta name="description" content="Interactive X / O Shape Recognition Neural Network. A from-scratch MLP (64 → 12 → 2) in pure JavaScript that learns to tell the letters X and O apart live in your browser.">
+    <link rel="stylesheet" href="css/x-o-recognition-neural-network.css">
+</head>
+<body>
+<header class="site-head">
+    <h1 class="site-title">X / O Shape Recognition <span class="hi">Neural Network</span></h1>
+    <p class="site-sub">Interactive machine learning. A from-scratch MLP (64 -&gt; 12 -&gt; 2) in pure JavaScript
+        that learns to tell the letters X and O apart live in your browser.</p>
+    <div class="head-btns">
+        <a href="https://github.com/smartlegionlab/x-o-recognition-neural-network" target="_blank" rel="noopener">Repo</a>
+        <a href="https://smartlegionlab.github.io/interactive.html" target="_blank" rel="noopener">Projects</a>
+        <button type="button" onclick="openModal('helpModal')">? Help</button>
+        <button type="button" onclick="openModal('aboutModal')">About</button>
+    </div>
+</header>
+<div class="workspace">
+    <div class="panel">
+        <h3>1. 8x8 Grid</h3>
+        <div class="canvas-area"><canvas id="drawCanvas" width="320" height="320"></canvas></div>
+        <div class="btn-group">
+            <button type="button" class="btn-green" onclick="addSample(0)">+ This is X</button>
+            <button type="button" class="btn-green" onclick="addSample(1)">+ This is O</button>
+            <button type="button" onclick="clearGrid()">Clear</button>
+        </div>
+        <div class="stats" id="datasetStats">Samples: X - 0 | O - 0</div>
+        <div class="prediction" id="predText">Answer: -</div>
+        <div class="toast" id="toast"></div>
+    </div>
+    <div class="panel">
+        <h3>2. Network Brain (64 → 12 → 2)</h3>
+        <div class="canvas-area"><canvas id="netCanvas" width="640" height="540"></canvas></div>
+        <div class="btn-group">
+            <button type="button" class="btn-primary" id="trainBtn" onclick="toggleTrain()">Start Training</button>
+            <button type="button" class="btn-red" onclick="resetNetwork()">Reset</button>
+        </div>
+        <div class="btn-group">
+            <span class="model-lbl">model</span>
+            <button type="button" class="btn-info" onclick="exportModel()">Export</button>
+            <button type="button" class="btn-info" onclick="importModel()">Import</button>
+            <input type="file" id="modelFile" accept="application/json" style="display:none" onchange="onImportFile(event)">
+        </div>
+        <div class="stats" id="trainStats">Epoch: 0 | Loss: 0.0000</div>
+    </div>
+    <div class="panel">
+        <h3>3. Loss Graph</h3>
+        <div class="canvas-area"><canvas id="lossCanvas" width="300" height="340"></canvas></div>
+        <div class="stats" id="lossStats">Current: - | Best: -</div>
+    </div>
+</div>
+<div class="modal-overlay" id="helpModal">
+    <div class="modal">
+        <button type="button" class="modal-close" onclick="closeModal(this)">&#10005;</button>
+        <h3>How to Use</h3>
+        <ol>
+            <li>Draw the letter <b>X</b> on the 8×8 grid using your finger or mouse.</li>
+            <li>Press <b class="accent">+ This is X</b> - the drawing is saved to the dataset and the grid clears automatically.</li>
+            <li>Now draw a letter <b>O</b> (a ring near the edges of the cells).</li>
+            <li>Press <b class="accent">+ This is O</b>.</li>
+            <li>Repeat <b>3-5 times for each letter</b>, varying the size and position.</li>
+            <li>Press <b class="accent">Start Training</b>. Watch the loss graph go down.</li>
+            <li>Draw any new X or O - the network instantly shows its guess with a confidence percentage.</li>
+        </ol>
+    </div>
+</div>
+<div class="modal-overlay" id="aboutModal">
+    <div class="modal">
+        <button type="button" class="modal-close" onclick="closeModal(this)">&#10005;</button>
+        <h3>About</h3>
+        <div class="ab-head">
+            <div class="ab-name">X / O Shape Recognition Neural Network</div>
+            <div class="ab-ver">version 1.0.0</div>
+        </div>
+        <p><b>X / O Shape Recognition Neural Network</b> is a real artificial neural network, written from scratch in pure JavaScript - no frameworks, no libraries, no tricks.</p>
+        <p><b>Architecture:</b> a multilayer perceptron (MLP) with 64 inputs (one per grid cell), 12 hidden neurons and 2 outputs (X and O). Sigmoid activation, trained by backpropagation with gradient descent.</p>
+        <p><b>Everything you see is real:</b> neuron brightness = activation; line thickness = weight magnitude; the loss graph = the true error decreasing as weights update.</p>
+        <p><b>Scale-aware rendering:</b> on wide screens all 64 inputs are drawn, on narrow screens every 4th input (16 of 64).</p>
+        <p><b>Purpose:</b> an educational demo - to watch live how a handful of numbers reorganize until they recognize your handwriting. Trained brains can be saved and loaded as JSON.</p>
+        <div class="ab-meta">
+            <div><b>Author:</b> Alexander Suvorov</div>
+            <div><b>License:</b> BSD 3-Clause</div>
+            <div><b>Repository:</b> <a href="https://github.com/smartlegionlab/x-o-recognition-neural-network" target="_blank" rel="noopener">github.com/smartlegionlab/x-o-recognition-neural-network</a></div>
+        </div>
+    </div>
+</div>
+<footer class="site-foot">
+    <p>&#169; 2026 <a href="https://github.com/smartlegionlab" target="_blank" rel="noopener">Smart Legion Lab</a> |
+        <a href="https://github.com/smartlegionlab/x-o-recognition-neural-network" target="_blank" rel="noopener">Repository</a> |
+        <a href="https://smartlegionlab.github.io/interactive/x-o-recognition-neural-network.html" target="_blank" rel="noopener">Site</a></p>
+</footer>
+<script src="js/x-o-recognition-neural-network.js"></script>
+</body>
+</html>
